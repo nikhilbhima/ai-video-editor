@@ -59,8 +59,9 @@ and your brand, and installs the free tools once you say yes.
 1. **Brief:** what the video is, for whom, how long, where it plays.
 2. **References:** studies the videos you love, frame by frame, with the cuts, the words and the
    music measured, and says in plain words what makes each one work.
-3. **Plan:** pitches two or three ideas, then shows the beats second by second, every tool it will
-   use and what it costs. Nothing is built until you say yes.
+3. **Plan:** pitches two or three ideas, then shows the beats second by second and one tool per
+   job, free unless paid shows on screen, with what it costs and why. Nothing is built until you
+   say yes.
 4. **Build:** music first and the picture cut to it, or the words first for talks and interviews.
 5. **Check:** contact sheets, every cut at full size, phone-size text, loudness, sync, your brand
    and every fact, before you see it.

@@ -123,8 +123,8 @@ before using it. Every frame is checked against brand.md before you show a cut.
    words what makes each one work. They say what to borrow and what to avoid.
 4. **Pitch, then plan.** Pitch two or three ideas, one sentence each, and wait for a pick: a well
    made film on a weak idea wastes the whole build. Then one plan message: the idea in a line; the
-   beats with the second each starts; the look; every tool for each job, marked free or paid with
-   its cost; anything to install; the total cost and time. Add a storyboard: the key frames as one
+   beats with the second each starts; the look; the one tool for each job, marked free or paid with
+   its cost and why it is the pick; anything to install; the total cost and time. Add a storyboard: the key frames as one
    contact sheet. **Stop and wait for a yes.**
 5. **Build.** Music-led films: music first, then voice, then the picture cut to the music.
    Speech-led films (talks, interviews, voiceover): lock the words first, then the picture, then
@@ -200,7 +200,10 @@ write which one and what that leaves unknown; never drop a line silently.
 
 ## Toolbox, by job
 
-Free first. Pay only where it shows on screen.
+A menu, not a checklist: a film usually needs a handful of these. For each job pick one tool, the
+free one when it is good enough and the best paid one where the difference shows on screen, and
+name it in the plan with its cost and a one-line reason. Add a tool only when a job needs it, and
+say so before switching tools mid-build.
 
 - **Transcripts and word timings:** Whisper, free on the machine (Setup by OS). Paid: Mistral
   Voxtral (about $0.0035 a minute), ElevenLabs Scribe.
@@ -211,8 +214,10 @@ Free first. Pay only where it shows on screen.
 - **Voices:** ElevenLabs, fish.audio or Mistral (paid). Free and local: Kokoro, which needs Python
   3.12 and espeak-ng: `uv run --python 3.12 --with kokoro --with soundfile python tts.py`.
 - **Images, video and upscaling models:** fal (one `FAL_KEY` for hundreds of image, video, music and
-  upscaling models) or OpenRouter (one key, now with image, video and audio models). Generate
-  backgrounds, textures and b-roll; never text, UI or logos.
+  upscaling models, such as Nano Banana and GPT Image for images, Veo, Kling and Seedance for video)
+  or OpenRouter (one key, now with image, video and audio models). Free on a Mac: Draw Things runs
+  open image models such as FLUX on the machine (check each model's licence). Generate backgrounds,
+  textures and b-roll; never text, UI or logos.
 - **Cut-outs and faces:** `uvx --from "rembg[cpu,cli]" rembg i -m birefnet-general in.png out.png`
   (its default model needs a paid licence for commercial use). MediaPipe face detection to keep a
   speaker centred in a vertical crop (no Intel Mac build). On a Mac, Apple Vision does both free
@@ -353,6 +358,11 @@ default, and the brand's own font, motion and sounds.
   spot and size, cut on the beat. Cut-outs with `rembg` or Apple Vision, alignment in Python.
 - **Screen demo:** a real run of the software, zoomed to the action per beat, long waits sped up and
   marked "sped up", captions in the maker's own words.
+- **Paid post for a brand on X:** their product is the hero and the user's own work only the use
+  case. Read their brief and the paid posts already live, then show one real thing the product does,
+  on its real screen, in 15 to 60 seconds, 16:9 with captions for muted autoplay. Have it ready
+  before the launch window opens: these posts go out to the minute. Real results only, no invented
+  stories. The user posts it, marked as paid.
 
 ## Gotchas
 
