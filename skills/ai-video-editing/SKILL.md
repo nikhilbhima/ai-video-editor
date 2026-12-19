@@ -210,9 +210,20 @@ say so before switching tools mid-build.
 - **Music:** ElevenLabs Music or models on fal (paid), or free libraries (Pixabay Music is cleared
   for commercial and monetised use). Local: Stable Audio models, free under $1M yearly revenue after
   registering for Stability's community licence.
+- **Songs with sung lyrics, free on the machine:** ACE Music v1 Flash, on a Mac with Apple silicon or
+  a PC with an 8 GB graphics card (about 13 GB of disk). Free for commercial use under $500,000
+  yearly revenue. Install: `curl -fsSL https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.sh | sh`
+  (Windows: `irm https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.ps1 | iex`).
+  Make a song: `acemusic run "<style, instruments, mood, voice, tempo>" --lyrics-file lyrics.txt
+  --duration 60 -o song.wav`, then `acemusic service stop` to free the memory.
 - **Sound effects:** ElevenLabs sound effects (paid), or free libraries (Freesound CC0, Kenney, Pixabay).
 - **Voices:** ElevenLabs, fish.audio or Mistral (paid). Free and local: Kokoro, which needs Python
   3.12 and espeak-ng: `uv run --python 3.12 --with kokoro --with soundfile python tts.py`.
+  On a Mac with Apple silicon, Breeze TTS 2 sounds more natural and makes a voice from a description,
+  but its licence is non-commercial: personal videos only, never brand, client or paid work. English
+  and Chinese only. `uv tool install --python 3.12 mlx-audio`, then `mlx_audio.tts.generate --model
+  mlx-community/Breeze-TTS-2-mlx-8bit --text "<line>" --instruct "<the voice, in words>" --cfg_scale 4
+  --output_path voice --file_prefix line01 --audio_format wav`.
 - **Images, video and upscaling models:** fal (one `FAL_KEY` for hundreds of image, video, music and
   upscaling models, such as Nano Banana and GPT Image for images, Veo, Kling and Seedance for video)
   or OpenRouter (one key, now with image, video and audio models). Free on a Mac: Draw Things runs
