@@ -210,6 +210,8 @@ say so before switching tools mid-build.
 - **Music:** ElevenLabs Music or models on fal (paid), or free libraries (Pixabay Music is cleared
   for commercial and monetised use). Local: Stable Audio models, free under $1M yearly revenue after
   registering for Stability's community licence.
+- **An original score, free:** write the notes yourself and play them with real orchestra recordings
+  (Writing a score). Best for a story with one big moment, because you decide the second it lands.
 - **Songs with sung lyrics, free on the machine:** ACE Music v1 Flash, on a Mac with Apple silicon or
   a PC with an 8 GB graphics card (about 13 GB of disk). Free for commercial use under $500,000
   yearly revenue. Install: `curl -fsSL https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.sh | sh`
@@ -283,7 +285,8 @@ from the speaker or the event.
   fragments (the button, the line of text, the answer), never a full screen tour.
 - **Words:** say what it does in the viewer's words. No "revolutionary", "seamless", "unlock",
   "supercharge", "game-changer". Upgrades as a story or a number, never spec labels.
-- **Endings:** the logo, one line and the address. Land the last hit on the music's last chord.
+- **Endings:** the logo, one line and the address. Land the last hit on the music's last chord. A
+  story that fades to black lets that chord ring out over 2 to 3 s of black, never cut short.
 
 ## Sound and picture basics
 
@@ -293,6 +296,37 @@ from the speaker or the event.
   Europe); never force 30. Pure motion graphics: 30 fps. Deinterlace broadcast footage with `bwdif`.
 - Log footage needs the camera's LUT (`lut3d=<file>.cube`); ask what the camera shot.
 - Over 1080p or 10 minutes: preview on a 540p proxy, cut from the original, encode once at the end.
+
+## Writing a score
+
+You can compose: a score is a list of notes, and `scripts/score.py` in this skill's folder plays it
+with free (CC0) recordings of real players. Use it when the music has to tell the story.
+
+1. **Lock the clock to the picture.** Pick the tempo from something that moves: at 120 BPM a beat is
+   half a second, so a pedal stroke, a step or a cut can each last exactly one beat.
+2. **Give each place its own short piece,** in its own key, all at one tempo. Change on a bar line.
+3. **Start at home.** The first piece sets the home key. Stay away from it until the big moment.
+4. **Hold your breath.** For the 10 to 16 s before the moment, keep the bass on one note, the fifth of
+   the home key (A when home is D), while the chords above it climb and get about 10 dB louder.
+5. **Go quiet.** Drop about 15 dB for the last two beats. The silence is what makes the landing big.
+6. **Come home.** On the exact frame of the moment, every instrument lands on the home chord.
+7. **Let it ring.** The last chord dies away by itself.
+
+`score.json`, with notes as instrument, pitch, start beat, length in beats, loudness (0 to 1):
+
+```json
+{"seconds": 14, "notes": [["bass", "A1", 0, 8, 0.2], ["violin", "C#5", 4, 4, 0.4],
+  ["bass", "D2", 10, 12, 0.8], ["cello", "A2", 10, 12, 0.6], ["violin", "D5", 10, 12, 0.6]]}
+```
+
+It has bass, cello, viola, violin, horn and harp; add any folder of the library to `DIRS`. Most note
+names in the library are an octave low (a cello file marked A2 plays A3) and the harp's are right, so
+the script measures every recording and prints a `check` line if one is off. Then measure what came
+out, since you cannot hear it: the bass note per second, the loudness per half second, and the time of
+the landing against its frame.
+
+To shorten an existing score, cut only on bar lines, join pieces where one chord leads into the next,
+and leave the build into the big moment whole.
 
 ## What reads as AI slop
 
@@ -369,6 +403,11 @@ default, and the brand's own font, motion and sounds.
   spot and size, cut on the beat. Cut-outs with `rembg` or Apple Vision, alignment in Python.
 - **Screen demo:** a real run of the software, zoomed to the action per beat, long waits sped up and
   marked "sped up", captions in the maker's own words.
+- **A web page, game or 3D scene as a film:** don't screen record it. Drive its clock from a script and
+  render frame by frame in headless Chrome, so nothing stutters. Average 10 or more instants per frame
+  for real motion blur. Keep the subject large; join places with a rush of speed instead of a cut.
+  Rendering in chunks: anything random or captured on entry must depend only on time, then compare
+  the frames either side of every join.
 - **Paid post for a brand on X:** their product is the hero and the user's own work only the use
   case. Read their brief and the paid posts already live, then show one real thing the product does,
   on its real screen, in 15 to 60 seconds, 16:9 with captions for muted autoplay. Have it ready
