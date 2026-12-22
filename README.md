@@ -54,7 +54,7 @@ Open your agent in any folder and say what you want, in your own words:
 The first time, it sets up your studio: it checks your computer, asks about the videos you love
 and your brand, and installs the free tools once you say yes.
 
-## Examples
+## Example
 
 <a href="https://github.com/nikhilbhima/ai-video-editor/releases/download/examples/voice-app-launch.mp4"><img src="media/voice-app-launch.webp" width="100%" alt="Eight seconds from a launch film: a dark keyboard lights up orange as someone speaks, and the spoken line lands in a chat window as a clean sentence"></a>
 
@@ -67,20 +67,6 @@ A launch film for a Mac voice app: 42 seconds, 1920 x 1080, 30 fps, made for the
 - **Sound:** ElevenLabs music, Mistral voices and Stable Audio 3 effects, mixed to -14 LUFS.
 - **Check:** rendered twice and compared frame by frame, which is how you find a glitch that lasts one
   frame.
-
-<a href="https://github.com/nikhilbhima/ai-video-editor/releases/download/examples/pelican-remembers-it-can-fly.mp4"><img src="media/pelican-bicycle.webp" width="100%" alt="Eight seconds from the film: a pelican on a green bicycle rides a road above pink clouds, looks up at a flock flying past, and opens its own wings"></a>
-
-How far can a pelican ride a bicycle? 81 seconds, 1920 x 1080, 60 fps, one take with no cuts. Do not
-miss the end.
-[Watch it with sound](https://github.com/nikhilbhima/ai-video-editor/releases/download/examples/pelican-remembers-it-can-fly.mp4).
-
-- **Picture:** all code. The pelican, the bicycle and every world are a three.js web page, rendered
-  frame by frame with real motion blur. No Blender, no AI video, no stock footage.
-- **Sound:** an original score, written as notes and played with free recordings of real orchestra
-  instruments. One pedal stroke is one beat.
-- **The ending:** the bass waits on one note while everything above it grows, two beats go almost
-  silent, and the music comes back to the key it started in as the wings open.
-- **Try it:** the skill now has this method, with a small script that plays the notes you write.
 
 ## What it does
 
