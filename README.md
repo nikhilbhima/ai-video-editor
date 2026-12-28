@@ -113,8 +113,8 @@ can open in Premiere, Resolve or Final Cut.
 
 ## What it costs
 
-Free by default. FFmpeg, yt-dlp, Whisper, Python, HyperFrames and free music, sound and footage
-libraries cover most videos at no cost. Paid tools are optional and only used after you approve
+Free by default. FFmpeg, yt-dlp, Peel Listen and Whisper, Python, HyperFrames and free music,
+sound and footage libraries cover most videos at no cost. Paid tools are optional and only used after you approve
 the cost:
 
 - [fal](https://fal.ai) for image, video, music and upscaling models on one key

@@ -56,7 +56,7 @@ video-studio/
   LEARNINGS.md   dated lessons: what worked, what broke and the fix, tool tips
   brand/<name>/  logo files, colours, fonts, guidelines, product screens, approved media
   references/    reference videos, one study.md per video, contact sheets
-  models/        downloaded model files (Whisper)
+  models/        downloaded model files (Peel Listen, Whisper)
   projects/<yyyy-mm-dd>-<name>/   one folder per video: brief.md, plan.md, sources.md,
                                   timeline.json, assets/, renders/
 ```
@@ -153,7 +153,7 @@ uvx --from scenedetect scenedetect -i ref.mp4 -o references detect-adaptive list
 ffmpeg -i ref.mp4 -vf "select='gt(scene,0.3)',metadata=print:file=cuts.txt" -f null -
 # One frame at full size, to read text or check detail
 ffmpeg -ss 12.5 -i ref.mp4 -frames:v 1 frame.png
-# Words with timings: a 16 kHz mono file, then Whisper (Setup by OS)
+# Words with timings: a 16 kHz mono file, then scripts/words.py for English, Whisper for other languages (Setup by OS)
 ffmpeg -i ref.mp4 -ar 16000 -ac 1 ref.wav
 ```
 
@@ -205,8 +205,10 @@ free one when it is good enough and the best paid one where the difference shows
 name it in the plan with its cost and a one-line reason. Add a tool only when a job needs it, and
 say so before switching tools mid-build.
 
-- **Transcripts and word timings:** Whisper, free on the machine (Setup by OS). Paid: Mistral
-  Voxtral (about $0.0035 a minute), ElevenLabs Scribe.
+- **Transcripts and word timings:** English: Peel Listen 1 through `scripts/words.py` in this skill's
+  folder, free on the machine, a 46 MB model on the CPU, close to Whisper large-v3 on accented speech
+  and about 3x faster. Other languages: Whisper (Setup by OS). Paid: Mistral Voxtral (about $0.0035 a
+  minute), ElevenLabs Scribe.
 - **Music:** ElevenLabs Music or models on fal (paid), or free libraries (Pixabay Music is cleared
   for commercial and monetised use). Local: Stable Audio models, free under $1M yearly revenue after
   registering for Stability's community licence.
@@ -428,6 +430,8 @@ default, and the brand's own font, motion and sounds.
 - Instagram and some sites serve VP9 or AV1; re-encode to H.264 before X or older players.
 - Whisper invents words over music and long silences; cut speech on measured silences and check
   captions against the audio around each cut.
+- Peel Listen 1 is English only. It keeps fillers (uh, eh), which helps cut the ums, and writes
+  numbers as words: tidy both before burning captions in.
 - AI music can drift off its own beat. Measure the beat grid across the whole take before cutting to it.
 - Fonts with missing glyphs fall back silently. Check every script you show, with a system fallback.
 - yt-dlp breaks when sites change: update it first (`brew upgrade yt-dlp`, `winget upgrade yt-dlp.yt-dlp`
@@ -455,7 +459,12 @@ Install only after a yes and note each install in STUDIO.md. Check what exists f
 Python tools run through `uv`, each in its own throwaway environment, so versions never clash:
 `uv run --with <package> python script.py`, or `uvx --from <package> <command>`.
 
-**Whisper, words with timings:**
+**Peel Listen 1, English words with timings (any OS):** from inside `video-studio/`, run
+`uv run --with sherpa-onnx --with soundfile --with huggingface_hub python <this skill's folder>/scripts/words.py ref.wav > ref.json`.
+The first run downloads the 46 MB model into `models/peel-listen-1/`; after that it works offline. It
+prints the shared shape.
+
+**Whisper, words with timings (other languages):**
 
 - macOS: download the model once (1.6 GB) into `video-studio/models/`:
   `curl -L -o ggml-large-v3-turbo.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo.bin`.
